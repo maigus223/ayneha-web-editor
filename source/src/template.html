@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1F3A">
+<meta name="description" content="AYNEHA Editor - éditeur de texte en écriture AYNEHA (songhay), hors ligne, export PDF et image.">
+<title>AYNEHA Editor</title>
+<!--PWA-->
+<style id="font-face">
+@font-face{font-family:'AynehaPro';src:url(data:font/ttf;base64,{{FONT_B64}}) format('truetype');
+  unicode-range:U+E000-E0FF,U+10FF7C-10FFDD,U+00B6;font-display:block}
+</style>
+<style>{{QUILL_CSS}}</style>
+<style>{{APP_CSS}}</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="logo" aria-hidden="true" id="logo"></div>
+  <div class="app-title"><b id="app-name">AYNEHA Editor</b><small data-i18n="tagline"></small></div>
+  <div class="header-actions">
+    <button class="hbtn" id="btn-lang" title="FR / EN">FR</button>
+    <button class="hbtn" id="btn-help" data-i18n-title="help"><svg data-icon="help"></svg><span class="lbl">Infos+</span></button>
+    <button class="hbtn primary" id="btn-menu" data-i18n-title="menu"><svg data-icon="menu"></svg><span class="lbl" data-i18n="file"></span></button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs"></nav>
+
+<div class="toolbar-wrap" id="toolbar-wrap">
+  <div id="toolbar">
+    <span class="ql-formats">
+      <button type="button" class="ic-btn" id="tb-undo" data-i18n-title="undo"><svg data-icon="undo"></svg></button>
+      <button type="button" class="ic-btn" id="tb-redo" data-i18n-title="redo"><svg data-icon="redo"></svg></button>
+    </span>
+    <span class="ql-formats">
+      <button type="button" class="ic-btn wide" id="tb-dir" data-i18n-title="direction"><span class="script" style="font-size:18px" id="dir-glyph"></span><span>/ Abc</span></button>
+      <button type="button" class="ic-btn" id="tb-flip" data-i18n-title="flip"><svg data-icon="flip"></svg></button>
+      <span class="size-ctl">
+        <button type="button" class="ic-btn sz" id="sz-down" data-i18n-title="sizeDown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <input id="sz-val" type="number" min="12" max="72" step="1" inputmode="numeric" data-i18n-title="size">
+        <button type="button" class="ic-btn sz" id="sz-up" data-i18n-title="sizeUp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></button>
+      </span>
+      <select class="ql-size" data-i18n-title="sizePresets">
+        <option selected>Auto</option>
+        <option value="12px">12</option>
+        <option value="16px">16</option>
+        <option value="20px">20</option>
+        <option value="24px">24</option>
+        <option value="28px">28</option>
+        <option value="32px">32</option>
+        <option value="36px">36</option>
+        <option value="40px">40</option>
+        <option value="48px">48</option>
+        <option value="56px">56</option>
+        <option value="64px">64</option>
+        <option value="72px">72</option>
+      </select>
+    </span>
+    <span class="ql-formats">
+      <select class="ql-color" data-i18n-title="color"></select>
+      <select class="ql-background" data-i18n-title="highlight"></select>
+      <select class="ql-align" data-i18n-title="align"></select>
+    </span>
+    <span class="ql-formats">
+      <button type="button" class="ql-list" value="ordered" data-i18n-title="listNum"></button>
+      <button type="button" class="ql-list" value="bullet" data-i18n-title="listBullet"></button>
+      <button type="button" class="ql-image" data-i18n-title="image"></button>
+    </span>
+    <span class="ql-formats">
+      <button type="button" class="ql-bold" data-i18n-title="bold"></button>
+      <button type="button" class="ql-italic" data-i18n-title="italic"></button>
+    </span>
+    <span class="ql-formats">
+      <button type="button" class="ic-btn wide" id="tb-verse" data-i18n-title="verse"><span>N°</span><span class="verse-num" id="verse-next"></span></button>
+      <button type="button" class="ic-btn" id="tb-verse-reset" data-i18n-title="verseReset"><svg data-icon="reset"></svg></button>
+    </span>
+    <span class="ql-formats">
+      <button type="button" class="ic-btn" id="tb-kbd" data-i18n-title="keyboard"><svg data-icon="keyboard"></svg></button>
+      <button type="button" class="ic-btn" id="tb-read" data-i18n-title="reading"><svg data-icon="read"></svg></button>
+      <button type="button" class="ic-btn" id="tb-pdf" data-i18n-title="exportPdf"><svg data-icon="pdf"></svg></button>
+    </span>
+  </div>
+</div>
+
+<main class="workspace" id="workspace">
+  <article class="page" id="page">
+    <div id="text-view"><div id="editor"></div></div>
+    <div id="dict-view" class="dict" hidden></div>
+    <div class="page-footer" id="page-footer"></div>
+  </article>
+</main>
+
+<section class="kbd" id="kbd" aria-label="Clavier AYNEHA">
+  <div class="kbd-tabs">
+    <button data-kpage="letters" class="on" data-i18n="kLetters"></button>
+    <button data-kpage="digits" data-i18n="kDigits"></button>
+    <span class="spacer"></span>
+    <button id="k-close" data-i18n="kHide"></button>
+  </div>
+  <div class="variants" id="variants" data-hint=""></div>
+  <div class="keys" id="keys"></div>
+</section>
+
+<button class="hbtn primary exit-reading" id="exit-reading"><svg data-icon="close"></svg><span data-i18n="exitReading"></span></button>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="file-open" accept=".ayneha,.json,application/json" hidden>
+<div id="print-root"></div>
+<div id="image-root"></div>
+
+<script>{{QUILL_JS}}</script>
+<script>{{H2I_JS}}</script>
+<script>{{CONFIG_JS}}</script>
+<script>{{APP_JS}}</script>
+</body>
+</html>
