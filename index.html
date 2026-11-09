@@ -414,7 +414,7 @@ window.EDITOR_CONFIG = {
   appName: "AYNEHA Editor",
   displayName: "AYNEHA Web Editor",
   scriptName: "AYNEHA",
-  version: "1.0.8",
+  version: "1.0.9",
   site: "https://ayneha.org",
   sourceCode: "https://github.com/maigus223/ayneha-web-editor",
   devContact: "gwokmt2q@duck.com",
@@ -1668,9 +1668,9 @@ window.EDITOR_CONFIG = {
         "No account, no server, no tracker, no advertising. Your documents stay on this device only: they are never sent anywhere.") + '</p>' +
       '<p>' + (fr ? "Sauvegarde automatique : toutes les 60 secondes, dans la mémoire locale de cet appareil (navigateur ou application). Effacer les données de l'application efface aussi ces sauvegardes." :
         "Automatic backup: every 60 seconds, in this device's local storage (browser or app). Clearing the app data also clears these backups.") + '</p>' +
-      '<p>' + (fr ? "Logiciel libre et open source. Code source : " : "Free and open-source software. Source code: ") + '<a class="ext" href="' + C.sourceCode + '">' + C.sourceCode + '</a></p>' +
-      '<p>' + (fr ? "Police " + C.scriptName + " : licence SIL Open Font License 1.1. Moteur d'édition : Quill (licence BSD-3-Clause). Export image : html-to-image (licence MIT)." :
-        C.scriptName + " font: SIL Open Font License 1.1. Editing engine: Quill (BSD-3-Clause licence). Image export: html-to-image (MIT licence).") + '</p>' +
+      '<p>' + (fr ? "Logiciel libre et open source, sous licence GNU GPL v3.0 ou ultérieure. Code source : " : "Free and open-source software, under the GNU GPL v3.0 or later. Source code: ") + '<a class="ext" href="' + C.sourceCode + '">' + C.sourceCode + '</a></p>' +
+      '<p>' + (fr ? "Police " + C.scriptName + " : licence SIL Open Font License 1.1. Moteur d'édition : Quill (licence BSD-3-Clause). Export image : html-to-image (licence MIT). Le nom « " + C.scriptName + " », les logos et l'identité visuelle ne sont pas couverts par la GPL." :
+        C.scriptName + " font: SIL Open Font License 1.1. Editing engine: Quill (BSD-3-Clause licence). Image export: html-to-image (MIT licence). The " + C.scriptName + " name, logos and visual identity are not covered by the GPL.") + '</p>' +
       '<p>' + (fr ? "Développé par MAIGUS : " : "Developed by MAIGUS: ") + '<a class="ext" href="mailto:' + C.devContact + '">' + C.devContact + '</a> - <a class="ext" href="' + C.site + '">' + C.site + '</a></p>' +
       '<p style="color:#9FB0C8">' + (C.displayName || C.appName) + ' ' + C.version + ' - ' + t('by') + '</p>';
     wireExternalLinks(box);
