@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC, VEN, DIST = (os.path.join(HERE, d) for d in ("src", "vendor", "dist"))
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 NIGHT, ORANGE = (11, 31, 58), (255, 102, 0)
 
 
@@ -21,6 +21,50 @@ def read(p, mode="r"):
 
 WEB_NAME, ANDROID_NAME = "AYNEHA Web Editor", "AYNEHA Editor"
 WEB_REPO, ANDROID_REPO = "https://github.com/maigus223/ayneha-web-editor", "https://github.com/maigus223/ayneha-editor"
+
+
+ANDROID_README = """# AYNEHA Editor
+
+Éditeur de texte en écriture AYNEHA (songhay) pour Android : hors ligne, sans compte, sans publicité, sans traceur, sans aucune autorisation demandée au téléphone.
+AYNEHA text editor for Android: offline, no account, no ads, no trackers, no phone permissions requested.
+
+- Version : {VERSION}
+- Package : `com.maigus.aynehaeditor` (Android 7.0 et plus / Android 7.0 and later)
+- Version web / Web version : AYNEHA Web Editor - https://maigus223.github.io/ayneha-web-editor/
+- Site : https://ayneha.org
+
+## Fonctions / Features
+
+- Clavier AYNEHA intégré, même disposition que l'application AYNEHA Keyboard, avec les variantes de chaque lettre / Built-in AYNEHA keyboard, same layout as the AYNEHA Keyboard app
+- Écriture de droite à gauche correcte, même quand la ligne se coupe / Correct right-to-left writing, even when lines wrap
+- Pages A4 comme dans Word, bas de page avec le nom de l'auteur, le numéro de page en chiffres AYNEHA et le site / A4 pages like Word, footer with author name, page number in AYNEHA digits and site
+- Styles de paragraphe, couleurs, listes numérotées en chiffres AYNEHA, images avec description, frise, tableau dictionnaire triable / Paragraph styles, colours, lists numbered in AYNEHA digits, captioned images, frieze, sortable dictionary table
+- Transcripteur latin vers AYNEHA intégré, avec l'explication de chaque lettre / Built-in Latin to AYNEHA transcriber, with an explanation of each letter
+- Dictionnaires AYNEHA-Français, AYNEHA-Anglais, AYNEHA-N'ko / AYNEHA-French, AYNEHA-English, AYNEHA-N'ko dictionaries
+- Export PDF (police incluse), image PNG, page web, Word (expérimental), copie pour WhatsApp, statistiques / PDF export (font embedded), PNG image, web page, Word (experimental), copy for WhatsApp, statistics
+- Sauvegarde automatique sur le téléphone, rien n'est envoyé sur Internet / Automatic saving on the phone, nothing is sent to the Internet
+
+## Contenu / Contents
+
+- `app/src/main/assets/index.html` : l'éditeur complet en un seul fichier / the whole editor in one file
+- `app/src/main/java/com/maigus/aynehaeditor/MainActivity.kt` : l'application Android (WebView) / the Android app (WebView)
+- Le code source de l'éditeur (avant assemblage) est dans le dépôt AYNEHA Web Editor, dossier `source/` : https://github.com/maigus223/ayneha-web-editor / The editor source code (before assembly) is in the AYNEHA Web Editor repository, `source/` folder.
+
+## Compilation / Build
+
+Ouvrir ce dossier avec Android Studio, puis Build > Generate Signed App Bundle or APK. La compilation finale et la signature sont faites uniquement par l'auteur ; aucune clé de signature n'est publiée ici.
+Open this folder in Android Studio, then Build > Generate Signed App Bundle or APK. Final builds and signing are done by the author only; no signing key is published here.
+
+## Licence / License
+
+- **Code** : GNU GPL v3.0 ou ultérieure (voir [LICENSE](LICENSE)). / Code: GNU GPL v3.0 or later.
+- **Police Ayneha Pro** : SIL Open Font License 1.1 (voir [OFL.txt](OFL.txt)). / Font: SIL OFL 1.1.
+- **Bibliothèques incluses** : Quill (BSD-3-Clause, voir [LICENSE-quill.txt](LICENSE-quill.txt)), html-to-image (MIT, voir [LICENSE-html-to-image.txt](LICENSE-html-to-image.txt)). / Included libraries: Quill (BSD-3-Clause), html-to-image (MIT).
+- **Nom « AYNEHA », logos et identité visuelle** : non couverts par la GPL. / The AYNEHA name, logos and visual identity are not covered by the GPL.
+
+**Concepteur et créateur : Mahamadou Issiaka MAIGA (MAIGUS)**
+Contact : gwokmt2q@duck.com
+"""
 
 
 def assemble(pwa):
@@ -142,6 +186,14 @@ def main():
             os.makedirs(dst, exist_ok=True)
             for f in os.listdir(os.path.join(res, d)):
                 shutil.copy(os.path.join(res, d, f), os.path.join(dst, f))
+        # Fichiers d'accompagnement du dépôt GitHub de l'application Android
+        andr_root = os.path.join(HERE, "..", "android")
+        with open(os.path.join(andr_root, "README.md"), "w", encoding="utf-8") as f:
+            f.write(ANDROID_README.replace("{VERSION}", VERSION))
+        for f in ("LICENSE", "OFL.txt"):
+            shutil.copy(os.path.join(HERE, "legal", f), os.path.join(andr_root, f))
+        for lic in ("LICENSE-quill.txt", "LICENSE-html-to-image.txt"):
+            shutil.copy(os.path.join(VEN, lic), os.path.join(andr_root, lic))
     print("OK", os.path.getsize(os.path.join(web, "index.html")) // 1024, "Ko")
 
 
