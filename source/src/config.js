@@ -14,7 +14,7 @@ window.EDITOR_CONFIG = {
   appName: "AYNEHA Editor",
   displayName: "AYNEHA Editor",
   scriptName: "AYNEHA",
-  version: "1.0.9",
+  version: "1.1.0",
   site: "https://ayneha.org",
   sourceCode: "https://github.com/maigus223/ayneha-editor",
   devContact: "gwokmt2q@duck.com",
@@ -37,7 +37,7 @@ window.EDITOR_CONFIG = {
     link: "#0B3D91"
   },
   // Glyphe utilisé comme logo (H)
-  logoChar: "",
+  logoChar: 0xE01E,
 
   /* Lettres de base. code = point de code, lat = repère latin,
      variants = variantes de la même lettre (double, nasalisée,
@@ -74,12 +74,47 @@ window.EDITOR_CONFIG = {
     { code: 0xE01F, lat: "ŋ", variants: [[0xE055, "ŋŋ"], [0xE056, "ŋ muet"]] }
   ],
   digits: [0xE000, 0xE001, 0xE002, 0xE003, 0xE004, 0xE005, 0xE006, 0xE007, 0xE008, 0xE009],
-  punctuation: [[0xE060, "virgule"], [0xE061, "point-virgule"], [0x2E, "point"], [0x3F, "?"], [0x21, "!"], [0x3A, ":"]],
-  // Les mêmes glyphes existent aussi dans le plan 16 (U+10FF7C...) :
-  // on les ramène au bloc U+E000 pour le tri.
-  altRangeStart: 0x10FF7C,
-  altRangeEnd: 0x10FFDD,
-  mainRangeStart: 0xE000,
+  punctuation: [[0xE060, "virgule"], [0xE061, "point-virgule"], [0x2E, "point"], [0x2E2E, "?"], [0x21, "!"], [0x3A, ":"]],
+
+  /* Plages de caractères. Les codes ci-dessus sont les codes de référence de la
+     matrice officielle (U+E000-U+E061). L'éditeur écrit les documents dans la
+     plage actuelle de la police Ayneha Pro, celle du site, du transcripteur et
+     d'AYNEHA School : plan 16 (U+10FF7C-U+10FFDD), même ordre, décalage fixe.
+     Un texte reçu dans l'ancienne plage est converti automatiquement. */
+  legacyRangeStart: 0xE000,
+  legacyRangeEnd: 0xE061,
+  writeRangeStart: 0x10FF7C,
+  writeRangeEnd: 0x10FFDD,
+
+  /* Clavier : même disposition que l'application Android AYNEHA Keyboard
+     (première touche de chaque rangée = touche la plus à droite). Les
+     variantes de chaque lettre (appui long sur Android) viennent des listes
+     vowels / consonants ci-dessus. "bs" = effacer, "enter" = retour à la ligne. */
+  keyboard: {
+    letters: [
+      [0xE020, 0xE00D, 0xE021, 0xE023, 0xE00B, 0xE022, 0xE014, 0xE017, 0xE012, 0xE00E],
+      [0xE01E, 0xE00C, 0xE011, 0xE00A, 0xE010, 0xE01D, 0xE013, 0xE024, 0xE00F, 0xE016],
+      ["bs", 0xE015, 0xE018, 0xE019, 0xE01A, 0xE01B, 0xE01C, 0xE01F, "enter"]
+    ],
+    symbols: [
+      [0xE001, 0xE002, 0xE003, 0xE004, 0xE005, 0xE006, 0xE007, 0xE008, 0xE009, 0xE000],
+      [0xE061, "'", ":", "…", "!", "؟", "»", "«", "(", ")"],
+      ["@", "#", "€", "&", "_", "%", "+", "-", "/", "bs"]
+    ],
+    // Dernière rangée, commune aux deux pages
+    bottom: [0xE060, ".", "space", 0x2E2E, "enter"],
+    // Mot affiché sur la barre d'espace (« ayneha » en AYNEHA)
+    spaceWord: [0xE020, 0xE01B, 0xE011, 0xE021, 0xE01E, 0xE020]
+  },
+
+  // Couleurs proposées pour le texte (comme dans l'ancienne version d'AYNEHA Editor)
+  colors: [
+    ["#18213A", { fr: "Encre", en: "Ink" }],
+    ["#C25F12", { fr: "Orange", en: "Orange" }],
+    ["#2E7A58", { fr: "Vert doum", en: "Doum green" }],
+    ["#B03A24", { fr: "Terre", en: "Earth" }],
+    ["#2B4C8C", { fr: "Bleu", en: "Blue" }]
+  ],
 
   // Dictionnaires disponibles (colonne de droite = AYNEHA)
   dictionaries: [

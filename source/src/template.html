@@ -19,6 +19,7 @@
 <header class="app-header">
   <div class="logo" aria-hidden="true" id="logo"></div>
   <div class="app-title"><b id="app-name">AYNEHA Editor</b><small data-i18n="tagline"></small></div>
+  <div class="doc-title"><input id="doc-title" type="text" maxlength="80" autocomplete="off" spellcheck="false" data-i18n-title="titleField"></div>
   <div class="header-actions">
     <button class="hbtn" id="btn-lang" title="FR / EN">FR</button>
     <button class="hbtn" id="btn-help" data-i18n-title="help"><svg data-icon="help"></svg><span class="lbl">Infos+</span></button>
@@ -33,6 +34,14 @@
     <span class="ql-formats">
       <button type="button" class="ic-btn" id="tb-undo" data-i18n-title="undo"><svg data-icon="undo"></svg></button>
       <button type="button" class="ic-btn" id="tb-redo" data-i18n-title="redo"><svg data-icon="redo"></svg></button>
+    </span>
+    <span class="ql-formats">
+      <select id="tb-style" class="native-select" data-i18n-title="style">
+        <option value="" data-i18n="styleText"></option>
+        <option value="1" data-i18n="styleH1"></option>
+        <option value="2" data-i18n="styleH2"></option>
+        <option value="3" data-i18n="styleH3"></option>
+      </select>
     </span>
     <span class="ql-formats">
       <button type="button" class="ic-btn wide" id="tb-dir" data-i18n-title="direction"><span class="script" style="font-size:18px" id="dir-glyph"></span><span>/ Abc</span></button>
@@ -62,11 +71,14 @@
       <select class="ql-color" data-i18n-title="color"></select>
       <select class="ql-background" data-i18n-title="highlight"></select>
       <select class="ql-align" data-i18n-title="align"></select>
+      <button type="button" class="ql-clean" data-i18n-title="clean"></button>
     </span>
     <span class="ql-formats">
       <button type="button" class="ql-list" value="ordered" data-i18n-title="listNum"></button>
       <button type="button" class="ql-list" value="bullet" data-i18n-title="listBullet"></button>
       <button type="button" class="ql-image" data-i18n-title="image"></button>
+      <button type="button" class="ic-btn" id="tb-table" data-i18n-title="table"><svg data-icon="table"></svg></button>
+      <button type="button" class="ic-btn" id="tb-frise" data-i18n-title="frise"><svg data-icon="frise"></svg></button>
     </span>
     <span class="ql-formats">
       <button type="button" class="ql-bold" data-i18n-title="bold"></button>
@@ -78,8 +90,26 @@
     </span>
     <span class="ql-formats">
       <button type="button" class="ic-btn" id="tb-kbd" data-i18n-title="keyboard"><svg data-icon="keyboard"></svg></button>
+      <button type="button" class="ic-btn wide" id="tb-trans" data-i18n-title="transcribe"><span>Abc</span><svg data-icon="arrow"></svg><span class="script" style="font-size:18px" id="trans-glyph"></span></button>
       <button type="button" class="ic-btn" id="tb-read" data-i18n-title="reading"><svg data-icon="read"></svg></button>
       <button type="button" class="ic-btn" id="tb-pdf" data-i18n-title="exportPdf"><svg data-icon="pdf"></svg></button>
+    </span>
+    <span class="ql-formats">
+      <button type="button" class="ic-btn wide" id="tb-zoom-out" data-i18n-title="zoomOut"><span>A−</span></button>
+      <button type="button" class="ic-btn wide" id="tb-zoom-in" data-i18n-title="zoomIn"><span>A+</span></button>
+    </span>
+    <span class="ql-formats table-tools" id="table-tools" hidden>
+      <span class="tt-label" data-i18n="tableLabel"></span>
+      <button type="button" class="ic-btn wide" id="tt-add" data-i18n-title="rowAddTitle"><span data-i18n="rowAdd"></span></button>
+      <button type="button" class="ic-btn wide" id="tt-del" data-i18n-title="rowDelTitle"><span data-i18n="rowDel"></span></button>
+      <select id="tt-sort" class="native-select" data-i18n-title="sortTitle">
+        <option value="" data-i18n="sortPick"></option>
+        <option value="s-asc" data-i18n="sortSAsc"></option>
+        <option value="s-desc" data-i18n="sortSDesc"></option>
+        <option value="o-asc" data-i18n="sortOAsc"></option>
+        <option value="o-desc" data-i18n="sortODesc"></option>
+      </select>
+      <button type="button" class="ic-btn" id="tt-remove" data-i18n-title="tableRemove"><svg data-icon="trash"></svg></button>
     </span>
   </div>
 </div>
@@ -95,25 +125,27 @@
 <section class="kbd" id="kbd" aria-label="Clavier AYNEHA">
   <div class="kbd-tabs">
     <button data-kpage="letters" class="on" data-i18n="kLetters"></button>
-    <button data-kpage="digits" data-i18n="kDigits"></button>
+    <button data-kpage="symbols" data-i18n="kDigits"></button>
     <span class="spacer"></span>
     <button id="k-close" data-i18n="kHide"></button>
   </div>
   <div class="variants" id="variants" data-hint=""></div>
   <div class="keys" id="keys"></div>
+  <label class="kbd-only"><input type="checkbox" id="kbd-only"> <span data-i18n="kbdOnly"></span></label>
 </section>
 
 <button class="hbtn primary exit-reading" id="exit-reading"><svg data-icon="close"></svg><span data-i18n="exitReading"></span></button>
 
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
-<input type="file" id="file-open" accept=".ayneha,.json,application/json" hidden>
+<input type="file" id="file-open" accept=".ayneha,.json,.txt,application/json,text/plain" hidden>
 <div id="print-root"></div>
 <div id="image-root"></div>
 
 <script>{{QUILL_JS}}</script>
 <script>{{H2I_JS}}</script>
 <script>{{CONFIG_JS}}</script>
+<script>{{SCRIPT_JS}}</script>
 <script>{{APP_JS}}</script>
 </body>
 </html>

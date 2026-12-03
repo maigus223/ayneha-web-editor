@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC, VEN, DIST = (os.path.join(HERE, d) for d in ("src", "vendor", "dist"))
-VERSION = "1.0.9"
+VERSION = "1.1.0"
 NIGHT, ORANGE = (11, 31, 58), (255, 102, 0)
 
 
@@ -35,6 +35,7 @@ def assemble(pwa):
         "{{CONFIG_JS}}": read(os.path.join(SRC, "config.js"))
             .replace('displayName: "AYNEHA Editor"', 'displayName: "%s"' % (WEB_NAME if pwa else ANDROID_NAME))
             .replace('sourceCode: "https://github.com/maigus223/ayneha-editor"', 'sourceCode: "%s"' % (WEB_REPO if pwa else ANDROID_REPO)),
+        "{{SCRIPT_JS}}": read(os.path.join(SRC, "ayneha-script.js")),
         "{{APP_JS}}": read(os.path.join(SRC, "app.js")),
     }
     for k, v in parts.items():
