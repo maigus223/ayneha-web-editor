@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC, VEN, DIST = (os.path.join(HERE, d) for d in ("src", "vendor", "dist"))
-VERSION = "1.1.1"
+VERSION = "1.2.0"
 NIGHT, ORANGE = (11, 31, 58), (255, 102, 0)
 
 

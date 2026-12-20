@@ -14,7 +14,7 @@ window.EDITOR_CONFIG = {
   appName: "AYNEHA Editor",
   displayName: "AYNEHA Editor",
   scriptName: "AYNEHA",
-  version: "1.1.1",
+  version: "1.2.0",
   site: "https://ayneha.org",
   sourceCode: "https://github.com/maigus223/ayneha-editor",
   devContact: "gwokmt2q@duck.com",
@@ -79,7 +79,7 @@ window.EDITOR_CONFIG = {
   /* Plages de caractères. Les codes ci-dessus sont les codes de référence de la
      matrice officielle (U+E000-U+E061). L'éditeur écrit les documents dans la
      plage actuelle de la police Ayneha Pro, celle du site, du transcripteur et
-     d'AYNEHA School : plan 16 (U+10FF7C-U+10FFDD), même ordre, décalage fixe.
+     de AYNEHA School : plan 16 (U+10FF7C-U+10FFDD), même ordre, décalage fixe.
      Un texte reçu dans l'ancienne plage est converti automatiquement. */
   legacyRangeStart: 0xE000,
   legacyRangeEnd: 0xE061,
@@ -107,7 +107,7 @@ window.EDITOR_CONFIG = {
     spaceWord: [0xE020, 0xE01B, 0xE011, 0xE021, 0xE01E, 0xE020]
   },
 
-  // Couleurs proposées pour le texte (comme dans l'ancienne version d'AYNEHA Editor)
+  // Couleurs proposées pour le texte (comme dans l'ancienne version de AYNEHA Editor)
   colors: [
     ["#18213A", { fr: "Encre", en: "Ink" }],
     ["#C25F12", { fr: "Orange", en: "Orange" }],
