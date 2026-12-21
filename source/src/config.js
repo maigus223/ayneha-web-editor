@@ -14,7 +14,7 @@ window.EDITOR_CONFIG = {
   appName: "AYNEHA Editor",
   displayName: "AYNEHA Editor",
   scriptName: "AYNEHA",
-  version: "1.2.0",
+  version: "1.2.1",
   site: "https://ayneha.org",
   sourceCode: "https://github.com/maigus223/ayneha-editor",
   devContact: "gwokmt2q@duck.com",
